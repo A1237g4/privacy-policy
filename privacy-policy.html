@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy policy for Managed URL Time Limiter, a Chrome extension for administrator-configured website time limits.">
+  <title>Managed URL Time Limiter — Privacy Policy</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      max-width: 820px;
+      margin: 44px auto;
+      padding: 0 22px 48px;
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #182230;
+      background: #fff;
+    }
+    h1, h2 { line-height: 1.25; }
+    h1 { margin-bottom: .25em; }
+    h2 { margin-top: 1.8em; }
+    .updated { color: #5b6573; margin-top: 0; }
+    a { color: #174ea6; }
+  </style>
+</head>
+<body>
+  <h1>Managed URL Time Limiter — Privacy Policy</h1>
+  <p class="updated">Effective date: December 10, 2026 · Extension version: 2.1.1</p>
+
+  <h2>Purpose</h2>
+  <p>Managed URL Time Limiter is a Chrome extension for organization-managed Chrome profiles. It enforces daily time limits that an organization administrator configures for specified websites and URL paths. When a limit is reached, the extension displays a blocking page. A user who knows the administrator override password can enter it to add another 30 minutes for that restriction.</p>
+
+  <h2>Information the extension accesses</h2>
+  <p>The extension temporarily reads the URL of the focused Chrome window's active tab. It compares that URL with the website and URL-path rules supplied by the organization administrator so it can identify the applicable time limit, account for time used, and redirect the active tab when the limit is reached. This is web-browsing activity.</p>
+  <p>The extension does not read page contents, text entered into websites, keystrokes, cookies, form contents, or the browser's browsing-history list. It does not inspect the URLs of background tabs. It checks the active tab only while a Chrome window is focused. It does not collect names, email addresses, precise location, financial information, or health information.</p>
+
+  <h2>Information stored on the device</h2>
+  <p>The extension does not save a browsing-history list or persist the full active-tab URL, query string, or fragment. It stores limited operational information in Chrome extension storage for the current Chrome profile and device:</p>
+  <ul>
+    <li>The local calendar date used for the daily reset.</li>
+    <li>The matched administrator-configured rule identifier (a domain or URL-path rule) and the number of seconds counted against that rule.</li>
+    <li>Additional minutes granted after a successful password override.</li>
+    <li>The last accounting timestamp and matched rule identifier needed to calculate elapsed foreground time.</li>
+    <li>Failed-password-attempt and temporary lockout counters.</li>
+  </ul>
+  <p>Usage counters and override credits are maintained separately for each Chrome profile and device. They are not synchronized to another device or account. Daily usage counters and override credits reset at local midnight. The extension may retain the limited timing and lockout state needed for enforcement between checks.</p>
+
+  <h2>Administrator policy and password verification</h2>
+  <p>The extension reads administrator-managed policy values from Chrome's managed storage. These values include website time limits and a randomly salted PBKDF2-HMAC-SHA-256 password hash used to verify administrator override attempts. When a user enters the override password on the extension's blocking page, the password is passed to the extension's background service worker for verification. The plaintext password is not written to extension storage or sent over a network. The stored administrator policy contains the derived hash and salt, not the plaintext password.</p>
+
+  <h2>How information is used</h2>
+  <p>The information described in this policy is used only to provide the extension's core function: matching the focused active tab to administrator-configured rules, measuring foreground time against those rules, enforcing time limits, and verifying a password-protected 30-minute override.</p>
+
+  <h2>Sharing and transmission</h2>
+  <p>The extension does not sell, rent, or share browsing activity or password information with advertisers, analytics providers, or other third parties. The extension contains no analytics, advertising, telemetry, or external network requests. Active-tab URLs, usage counters, entered passwords, password hashes, salts, and administrator rules are not transmitted to the developer or to an external server by the extension.</p>
+
+  <h2>Access controls</h2>
+  <p>The extension has no user settings page or status popup. Website rules and password-verification values are supplied by the organization's administrator through Chrome management policy. An organization may use Chrome's force-install policy to prevent users from disabling or removing the extension. The extension is not hidden from Chrome's extension-management interface.</p>
+
+  <h2>Organization responsibilities</h2>
+  <p>The extension is intended for managed organizational environments. The organization deploying it is responsible for informing affected users about website time monitoring and obtaining any notice, authorization, or consent required by applicable law and Chrome Web Store policy.</p>
+
+  <h2>Changes and contact</h2>
+  <p>This policy will be updated if the extension's data practices change. For privacy questions, contact the publisher using the developer contact email displayed on the Managed URL Time Limiter Chrome Web Store listing.</p>
+
+  <h2>Chrome Web Store User Data Policy</h2>
+  <p>The extension's use and transfer of information received from Chrome APIs is limited to the disclosed website time-limit and password-override functionality. Web-browsing activity is processed locally for that purpose and is not transmitted to the developer or third parties. The extension does not use this information for advertising, creditworthiness, or unrelated purposes.</p>
+</body>
+</html>
