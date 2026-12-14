@@ -1,6 +1,4 @@
-Managed URL Time Limiter — Privacy Policy
-Effective date: December 10, 2026 · Version 2.1.2
-Purpose<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -74,28 +72,3 @@ Purpose<!doctype html>
   </footer>
 </body>
 </html>
-
-Managed URL Time Limiter enforces daily time limits configured by an organization administrator for specified websites and URL paths in managed Chrome profiles. When a limit is reached, it displays a blocking page. An authorized user can enter the administrator override password to receive another 30 minutes for that configured rule.
-What the extension accesses
-The extension reads the URL of Chrome's focused active tab solely to match it against website and path rules supplied by the organization's administrator and to determine which rule's usage counter to update. This is web-browsing activity. It does not read page contents, form fields, keystrokes, cookies, tab titles, or the browser's browsing-history list. It does not inspect background tabs. It counts time only while the Chrome window is focused and the restricted page is the active tab.
-What is stored locally
-The extension does not maintain a browsing-history list or persist the full active-tab URL in regular local storage. While a site is blocked, it temporarily holds the exact URL of that one blocked tab (including its path, query string, and fragment) in Chrome's memory-only session storage so that a successful override can return the user to the exact page. The URL is not included in the blocking-page address. This temporary entry is removed when the user returns to the page, and Chrome clears session storage when the browser session ends or the extension is reloaded, disabled, or updated.
-The extension also stores the following operational data in Chrome's local extension storage for the current Chrome profile and device:
-	•	The local calendar date used for the daily reset.
-	•	Matched administrator rule identifiers (configured domain/path keys) and elapsed-use seconds.
-	•	Additional minutes granted by successful override attempts.
-	•	The last accounting timestamp and matched rule identifier needed to calculate foreground time.
-	•	Failed-password-attempt and temporary lockout counters.
-Daily counters and enforcement state are stored locally. The temporary exact return URL is held separately in memory-only session storage, not in persistent local storage or in the blocking-page URL. After a successful override, the extension restores the exact HTTP or HTTPS page that was blocked, including its path, query string, and fragment. If the temporary session entry is unavailable (for example, after a browser restart), the extension falls back to the configured rule's base URL/path.
-Administrator configuration and password
-The extension reads configured website limits, a random password salt, and a PBKDF2-HMAC-SHA-256 password hash from Chrome's read-only managed storage. The organization administrator supplies these values through Chrome management policy. When an override password is entered, it is processed in the extension's background service worker and is not saved in storage or sent over a network. The administrator password is represented in managed policy by a salted derived hash, not by the plaintext password.
-Transmission and sharing
-The extension contains no analytics, advertising, telemetry, or external network requests. It does not transmit active-tab URLs, usage counters, passwords, password hashes, salts, or administrator rules to the developer or third parties. Usage state remains in local Chrome extension storage. No sync storage or remote database is used.
-Access controls and retention
-The extension has no user settings page or status popup. Website rules and password material are supplied by the organization administrator. Local counters and override credits are reset at local midnight. Other timing and temporary lockout state remains in local extension storage as needed for enforcement. Chrome's force-install policy can prevent users from disabling or removing the extension, but the extension is not hidden from Chrome's extension-management interface.
-Organization responsibilities
-The extension is intended for managed organizational environments. The organization is responsible for providing required notices and obtaining any permissions or consents required by applicable law and Chrome Web Store policy before enabling active-tab time monitoring.
-Changes and contact
-This policy will be updated if the extension's data practices change. For privacy questions, use the developer contact email shown on the Chrome Web Store listing.
-Chrome Web Store Limited Use
-The extension's use and transfer of information received from Chrome APIs adheres to the Chrome Web Store User Data Policy, including Limited Use requirements. Web-browsing activity is accessed only to provide the disclosed administrator-configured website time-limit feature. It is processed locally and is not transmitted to the developer or third parties.
