@@ -46,50 +46,106 @@
 <body>
     <main>
         <h1>Managed URL Time Limiter — Privacy Policy</h1>
-        <p class="meta">Effective date: December 13, 2026 · Version 2.2.1</p>
+        <p class="meta">Effective date: December 16, 2026 · Version 2.3.2</p>
 
         <h2>Purpose</h2>
-        <p>Managed URL Time Limiter enforces daily time limits configured by an organization administrator for specified HTTP and HTTPS websites and URL paths in managed Chrome profiles. When a configured allowance is exhausted, the extension displays a password-protected overlay over the existing page. A successful administrator-password override adds another 30 minutes.</p>
+        <p>Managed URL Time Limiter enforces daily time limits configured by an organization administrator for specified HTTP and HTTPS websites and URL paths in managed Chrome profiles. On a matched active page, a compact movable timer displays the matched site name and remaining time. The timer can be collapsed to a clock icon. When an allowance is exhausted, a password-protected blocking overlay is displayed over the existing page. A successful administrator-password override adds another 30 minutes to that matched rule.</p>
 
-        <h2>Website access permission</h2>
-        <p>To support any HTTP or HTTPS domain that an organization administrator may configure in the future, Chrome grants this extension host access to HTTP and HTTPS websites generally. Chrome may describe this capability as permission to read and change data on all websites. This is a broad browser capability and is required for the extension's universal administrator-configurable overlay feature.</p>
-        <p>The extension does not run a static content script on every website. Its background service worker checks only the URL of Chrome's focused active tab. It programmatically injects its packaged content script, in Chrome's isolated extension world, only when the active URL matches an administrator-configured rule and that rule's time allowance has been exhausted. The injected code inserts and maintains the blocking overlay; it does not inspect or collect page text, HTML, fields, cookies, form contents, keystrokes, or clipboard contents.</p>
+        <h2>Website access and permissions</h2>
         <p>
-            The extension does not request the separate Chrome 
-            <code>tabs</code>
-             permission. Its HTTP/HTTPS host permissions provide the URL access needed for the active tab and the ability to inject the overlay on administrator-configured websites. The only web-accessible extension resource is the password-panel document, exposed through a per-session dynamic URL for use inside the overlay.
+            The extension requests HTTP and HTTPS host access (
+            <code>http://*/*</code>
+             and 
+            <code>https://*/*</code>
+            ) so an organization administrator can configure domains and URL paths after deployment without requiring a separate user approval for each site. Chrome may describe this broad capability as permission to read and change data on all websites. This permission is broader than the extension's routine use: the service worker evaluates the focused active tab URL against administrator-managed rules before injecting the extension's on-page interface.
         </p>
+        <p>
+            The extension also requests the 
+            <code>webNavigation</code>
+             permission. Chrome may display the warning “Read your browsing history” for this permission. The extension uses this API only for top-level navigation events on 
+            <code>google.com</code>
+             and its subdomains, so it can recognize Google Images route changes made with the History API (such as 
+            <code>pushState()</code>
+            ) without waiting for a full page navigation. It registers top-level 
+            <code>onCommitted</code>
+             and 
+            <code>onHistoryStateUpdated</code>
+             listeners with a host filter limited to the exact 
+            <code>google.com</code>
+             host and hostnames ending in 
+            <code>.google.com</code>
+            . It does not subscribe to navigation events on unrelated domains, save navigation-event records, or build a general browsing-history list. The supplied Google Images policy covers U.S. Google.com routes only; country-specific domains such as 
+            <code>google.co.uk</code>
+             are not included.
+        </p>
+        <p>
+            The remaining declared API permissions are 
+            <code>storage</code>
+            , 
+            <code>alarms</code>
+            , 
+            <code>idle</code>
+            , and 
+            <code>scripting</code>
+            . The extension does not request the separate 
+            <code>tabs</code>
+             permission, the 
+            <code>history</code>
+             permission, or access to cookies. It uses its HTTP/HTTPS host permissions for the tab URL information needed by this design. Its only web-accessible extension resource is the password-panel document, exposed through a per-session dynamic extension URL for use inside the blocking overlay.
+        </p>
+        <p>The extension does not register a static content script that runs on every website. When a focused active page matches an administrator rule, the service worker programmatically injects the packaged content script into that page's isolated extension world. The script displays the compact timer and, after the limit is reached, displays and maintains the blocker. It does not read or collect page text, HTML, form fields, website passwords, cookies, keystrokes, or clipboard contents.</p>
 
-        <h2>Information accessed</h2>
-        <p>The extension reads the URL of Chrome's focused active tab to compare it with administrator-configured domain and path rules and to account for active-tab usage. It does not enumerate background-tab URLs or maintain a general browsing-history list.</p>
-        <p>The extension uses Chrome's idle-state API to distinguish a locked screen from ordinary inactivity. Ordinary idle time continues to count while the restricted page remains the focused active tab; a reported locked state pauses time accounting.</p>
+        <h2>Information accessed and how it is used</h2>
+        <p>The extension reads the focused active tab URL locally to determine whether it matches an administrator-configured domain, path, or grouped route and to assign active-use time to the matching rule. The ordinary tab-update listener only initiates URL evaluation for the active tab. In addition, the service worker keeps a small local registry of tab IDs and rule keys for tabs on which it has previously placed its own timer or blocker. During browser or extension startup, administrator-policy changes, and selected tab-replacement reconciliation events, it checks only those previously tracked tabs to refresh or remove extension-owned interface elements. This limited reconciliation can inspect the current URL of a previously tracked background tab; it is not a scan of all open tabs, a browsing analytics feature, or a general browsing-history record.</p>
+        <p>
+            For the optional Google Images policy group, the supplied example matches Google-owned Images routes under 
+            <code>google.com</code>
+            , including the Images landing page, image-search result routes, image-result detail route, and 
+            <code>images.google.com</code>
+            . These routes share one 30-minute daily allowance. Ordinary Google web search, Gmail, Drive, country-specific Google domains, and direct navigation to an unrelated third-party image host are not included in that group unless the administrator separately configures them.
+        </p>
+        <p>The extension uses Chrome's idle-state API to identify when the system or screen is reported as locked. A reported locked state pauses time accounting. Ordinary inactivity, such as reading without keyboard or mouse input, continues to count while the matched page remains active in a focused, non-minimized Chrome window.</p>
+
+        <h2>Timer display and position</h2>
+        <p>On a matched active page, the extension displays a compact, light-colored rounded timer showing only the matched site name and remaining time. The student can collapse it to a clock icon, expand it again, and drag it to a different position. The collapsed preference and normalized timer position are stored locally in the Chrome profile so they can be reused across matched sites and browser restarts. These settings are not synchronized or transmitted to the developer. The timer is hidden while the blocking overlay is displayed.</p>
 
         <h2>Information stored locally</h2>
-        <p>The extension stores limited operational state in Chrome's local extension storage for the current Chrome profile and device. This includes the local calendar date, matched administrator rule identifiers, elapsed-use seconds, additional minutes granted by successful overrides, the last accounting timestamp and rule, and failed-password/temporary-lockout state. It does not use Chrome sync storage and does not upload these counters to a developer-operated service.</p>
+        <p>The extension stores limited operational state in Chrome's local extension storage for the current Chrome profile and device. This can include the local calendar date; per-rule usage counters with fractional-second precision; additional minutes granted by successful overrides; the last accounting timestamp; the last active matched rule and tab identifiers; the last validated allowance used to preserve restrictive enforcement during a temporary administrator-policy read failure; the registry of tabs previously touched by the extension's own user interface; the collapsed-timer preference; the timer's normalized position; and failed-password/temporary-lockout state. The extension does not use Chrome sync storage. These values are not uploaded or transmitted to the developer or third parties.</p>
+        <p>Administrator-managed storage is read for configured domain/path limits, grouped URL routes, the password salt, and the PBKDF2-HMAC-SHA-256 password-verification hash. These values are supplied by the organization through Chrome management. The extension does not send them to the developer.</p>
+
+        <h2>Time accounting and enforcement</h2>
+        <p>Time is counted only while the matched page is the active tab in a focused, non-minimized Chrome window and the system is not reported as locked. Ordinary idle time continues to count. The foreground page schedules a local deadline from the latest authoritative timer update and sends a local 10-second accounting heartbeat while active. At the deadline, it requests an enforcement check. The service worker verifies that the request comes from the same focused, active, top-level matched tab and evaluates the administrator policy before displaying the blocker. A repeating Chrome alarm configured for 30 seconds provides an additional recovery check.</p>
+        <p>Chrome may suspend extension service workers, delay alarms, and schedule page callbacks later than requested. A busy or unresponsive page, service-worker startup, browser suspension, or device sleep can delay the instant at which the overlay appears; the extension cannot guarantee zero-millisecond enforcement. To avoid charging long unobserved gaps as active use, elapsed intervals longer than 45 seconds are discarded. This can undercount time if a long scheduling delay occurs while a student is genuinely using the page. Chrome's extension APIs report idle/locked state but do not provide a universal hardware suspend/resume event. A brief sleep interval that does not produce a reported locked state and remains within the 45-second accounting threshold may be indistinguishable from active time. The organization should enforce screen lock on sleep/wake and verify timing on its managed Chromebook models.</p>
+        <p>At explicit tab, window-focus, minimize, or lock transitions, the extension records the event time and credits the prior active page only through that transition. It also handles tab attachment, detachment, removal, and prerender replacement events. These mechanisms improve event-driven timing, but browser scheduling and the actual ChromeOS lifecycle still require device acceptance testing.</p>
+        <p>If administrator-managed policy storage is temporarily unavailable, the extension preserves an existing blocker. When the same active page has a previously validated local rule and allowance and reaches that stored allowance while policy remains unavailable, the extension can fail closed by keeping the page blocked. The password override is unavailable until the administrator policy can be read again. This cached value is kept locally and is not transmitted.</p>
 
         <h2>Page preservation and overlay</h2>
-        <p>When a time limit is reached, the extension inserts a modal overlay into the existing page. It does not navigate away from, reload, or replace the page. The original document, DOM, and in-memory application state remain loaded behind the overlay. The website's own JavaScript is allowed to continue running behind the overlay, so the site's own timers, animations, scripts, network activity, or automatic navigation may continue to change the page while it is covered. The extension does not freeze page execution.</p>
+        <p>When a limit is reached, the extension inserts a modal overlay into the existing page. It does not navigate away from, reload, or replace the page. The original document, DOM, and in-memory application state remain loaded behind the overlay. The website's own JavaScript is allowed to continue running behind the overlay, so the site's own timers, animations, scripts, network activity, or automatic navigation may continue to affect the page while it is covered. The extension does not freeze page execution.</p>
 
         <h2>Administrator configuration and password verification</h2>
-        <p>The extension reads configured limits, a random password salt, and a PBKDF2-HMAC-SHA-256 password-verification hash from Chrome's administrator-managed storage. The password form is displayed in a cross-origin extension-origin iframe inside the overlay, not in the host website's DOM. This keeps the password field and its keyboard/input events separate from the website's JavaScript. When a user enters the override password, the extension processes it locally to verify it against the administrator-provided hash. The plaintext password is not saved in extension storage and is not transmitted to the developer. A successful verification grants 30 additional minutes for the matching rule.</p>
+        <p>The extension reads configured limits, a random password salt, and a PBKDF2-HMAC-SHA-256 password-verification hash from Chrome's administrator-managed storage. The password form is displayed in a cross-origin extension-origin iframe inside the overlay, not in the host website's DOM. This keeps the password field and its keyboard/input events separate from the website's JavaScript. When a user enters the override password, the extension processes it locally to verify it against the administrator-provided hash. The plaintext password is not saved in extension storage and is not transmitted to the developer. A successful verification grants 30 additional minutes for the matching rule. Repeated incorrect attempts trigger a local one-minute password-entry lockout after five failures.</p>
 
         <h2>Transmission, sharing, and sale</h2>
-        <p>The extension contains no analytics, advertising, telemetry, remote code, external API integrations, or extension-initiated network requests. It does not transmit active-tab URLs, usage counters, page contents, or password information to the developer or third parties. Extension operation and policy configuration remain local to the browser/device, except for separate Chrome/Google services used to distribute extension updates and deliver organization-managed policies.</p>
+        <p>The extension contains no analytics, advertising, telemetry, remote code, external API integrations, or extension-initiated network requests. It does not transmit active-tab URLs, navigation events, usage counters, tab/rule identifiers, timer preferences, page contents, or password information to the developer or third parties. Extension operation and policy configuration remain local to the browser/device, except for separate Chrome/Google services used to distribute extension updates and deliver organization-managed policies.</p>
 
         <h2>Retention and deletion</h2>
-        <p>Local counters and enforcement state remain in the Chrome profile as required for daily operation. Daily usage and override credits reset when the extension next evaluates state on or after the device's local calendar date changes. Stored extension data is removed when Chrome's extension data is cleared or the extension is uninstalled.</p>
+        <p>Local counters, timer preferences, tracked-tab reconciliation state, and enforcement state remain in the Chrome profile as required for daily operation. Daily usage and override credits reset when the extension next evaluates state on or after the device's local calendar date changes. The timer's collapsed state and position remain until changed or until the extension's local data is cleared. Stored extension data is removed when Chrome's extension data is cleared or the extension is uninstalled.</p>
 
         <h2>Organization responsibilities</h2>
-        <p>The extension is intended for managed organizational Chrome environments. The organization is responsible for configuring website rules and password-verification values, informing affected users about the extension's website-access capability and operation, and providing any notices or obtaining any consent required by applicable law and organizational policy.</p>
+        <p>
+            The extension is intended for managed organizational Chrome environments. The organization is responsible for configuring website rules and password-verification values; reviewing the Chrome permission warnings for broad HTTP/HTTPS host access and 
+            <code>webNavigation</code>
+            ; informing affected users that the extension locally evaluates the focused active tab URL and receives top-level Google.com navigation events; restricting Incognito, Guest sessions, developer tools, and student changes to device time settings where appropriate; and providing any notices or obtaining any consent required by applicable law and organizational policy.
+        </p>
 
         <h2>Changes and contact</h2>
         <p>This policy may be updated if the extension's data practices change. For privacy questions, contact the developer using the contact email shown in the extension's Chrome Web Store listing.</p>
 
         <h2>Chrome Web Store Limited Use</h2>
-        <p>The extension's use and transfer of information received from Chrome APIs complies with the Chrome Web Store User Data Policy, including the Limited Use requirements. The extension uses information only to provide its single purpose: administrator-configured website time limits and password-protected temporary overrides.</p>
+        <p>The extension's use and transfer of information received from Chrome APIs complies with the Chrome Web Store User Data Policy, including the Limited Use requirements. The extension uses information only to provide its single purpose: administrator-configured website time limits, the compact timer interface, and password-protected temporary overrides.</p>
     </main>
     <footer>
-        <p>Managed URL Time Limiter · Privacy Policy · Version 2.2.1</p>
+        <p>Managed URL Time Limiter · Privacy Policy · Version 2.3.2</p>
     </footer>
 </body>
 </html>
