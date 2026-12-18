@@ -46,7 +46,7 @@
 <body>
     <main>
         <h1>Managed URL Time Limiter — Privacy Policy</h1>
-        <p class="meta">Effective date: December 16, 2026 · Version 2.3.2</p>
+        <p class="meta">Effective date: December 17, 2026 · Version 2.3.5</p>
 
         <h2>Purpose</h2>
         <p>Managed URL Time Limiter enforces daily time limits configured by an organization administrator for specified HTTP and HTTPS websites and URL paths in managed Chrome profiles. On a matched active page, a compact movable timer displays the matched site name and remaining time. The timer can be collapsed to a clock icon. When an allowance is exhausted, a password-protected blocking overlay is displayed over the existing page. A successful administrator-password override adds another 30 minutes to that matched rule.</p>
@@ -107,10 +107,10 @@
         <p>The extension uses Chrome's idle-state API to identify when the system or screen is reported as locked. A reported locked state pauses time accounting. Ordinary inactivity, such as reading without keyboard or mouse input, continues to count while the matched page remains active in a focused, non-minimized Chrome window.</p>
 
         <h2>Timer display and position</h2>
-        <p>On a matched active page, the extension displays a compact, light-colored rounded timer showing only the matched site name and remaining time. The student can collapse it to a clock icon, expand it again, and drag it to a different position. The collapsed preference and normalized timer position are stored locally in the Chrome profile so they can be reused across matched sites and browser restarts. These settings are not synchronized or transmitted to the developer. The timer is hidden while the blocking overlay is displayed.</p>
+        <p>On a matched active page, the extension displays a compact, light-colored rounded timer showing only the matched site name and remaining time. The student can collapse it to a clock icon, expand it again, and drag it to a different position. The collapsed/expanded preference and normalized timer position are stored locally in the Chrome profile, separately for each browser tab and matched administrator rule. Collapsing or moving the timer in one tab does not affect another tab, including another tab on the same site. A new tab starts expanded at the default position. The settings are restored when returning to a tab, transferred if Chrome replaces a tab through prerender activation, and removed when the tab closes. These settings are not synchronized or transmitted to the developer. The timer is hidden while the blocking overlay is displayed.</p>
 
         <h2>Information stored locally</h2>
-        <p>The extension stores limited operational state in Chrome's local extension storage for the current Chrome profile and device. This can include the local calendar date; per-rule usage counters with fractional-second precision; additional minutes granted by successful overrides; the last accounting timestamp; the last active matched rule and tab identifiers; the last validated allowance used to preserve restrictive enforcement during a temporary administrator-policy read failure; the registry of tabs previously touched by the extension's own user interface; the collapsed-timer preference; the timer's normalized position; and failed-password/temporary-lockout state. The extension does not use Chrome sync storage. These values are not uploaded or transmitted to the developer or third parties.</p>
+        <p>The extension stores limited operational state in Chrome's local extension storage for the current Chrome profile and device. This can include the local calendar date; per-rule usage counters with fractional-second precision; additional minutes granted by successful overrides; the last accounting timestamp; the last active matched rule and tab identifiers; the last validated allowance used to preserve restrictive enforcement during a temporary administrator-policy read failure; the registry of tabs previously touched by the extension's own user interface; per-tab/per-rule collapsed-or-expanded timer preferences; normalized timer positions keyed to browser tab identifiers and matched administrator rules; and failed-password/temporary-lockout state. The extension does not use Chrome sync storage. These values are not uploaded or transmitted to the developer or third parties.</p>
         <p>Administrator-managed storage is read for configured domain/path limits, grouped URL routes, the password salt, and the PBKDF2-HMAC-SHA-256 password-verification hash. These values are supplied by the organization through Chrome management. The extension does not send them to the developer.</p>
 
         <h2>Time accounting and enforcement</h2>
@@ -129,7 +129,7 @@
         <p>The extension contains no analytics, advertising, telemetry, remote code, external API integrations, or extension-initiated network requests. It does not transmit active-tab URLs, navigation events, usage counters, tab/rule identifiers, timer preferences, page contents, or password information to the developer or third parties. Extension operation and policy configuration remain local to the browser/device, except for separate Chrome/Google services used to distribute extension updates and deliver organization-managed policies.</p>
 
         <h2>Retention and deletion</h2>
-        <p>Local counters, timer preferences, tracked-tab reconciliation state, and enforcement state remain in the Chrome profile as required for daily operation. Daily usage and override credits reset when the extension next evaluates state on or after the device's local calendar date changes. The timer's collapsed state and position remain until changed or until the extension's local data is cleared. Stored extension data is removed when Chrome's extension data is cleared or the extension is uninstalled.</p>
+        <p>Local counters, timer preferences, tracked-tab reconciliation state, and enforcement state remain in the Chrome profile as required for daily operation. Daily usage and override credits reset when the extension next evaluates state on or after the device's local calendar date changes. Each tab/rule's collapsed state and timer position remain while that tab is open and are removed when the tab closes. A new tab/rule context defaults to expanded. Stored extension data is removed when Chrome's extension data is cleared or the extension is uninstalled.</p>
 
         <h2>Organization responsibilities</h2>
         <p>
@@ -145,7 +145,7 @@
         <p>The extension's use and transfer of information received from Chrome APIs complies with the Chrome Web Store User Data Policy, including the Limited Use requirements. The extension uses information only to provide its single purpose: administrator-configured website time limits, the compact timer interface, and password-protected temporary overrides.</p>
     </main>
     <footer>
-        <p>Managed URL Time Limiter · Privacy Policy · Version 2.3.2</p>
+        <p>Managed URL Time Limiter · Privacy Policy · Version 2.3.5</p>
     </footer>
 </body>
 </html>
