@@ -46,10 +46,10 @@
 <body>
     <main>
         <h1>Managed URL Time Limiter — Privacy Policy</h1>
-        <p class="meta">Effective date: December 17, 2026 · Version 2.3.5</p>
+        <p class="meta">Effective date: December 20, 2026 · Version 2.3.6</p>
 
         <h2>Purpose</h2>
-        <p>Managed URL Time Limiter enforces daily time limits configured by an organization administrator for specified HTTP and HTTPS websites and URL paths in managed Chrome profiles. On a matched active page, a compact movable timer displays the matched site name and remaining time. The timer can be collapsed to a clock icon. When an allowance is exhausted, a password-protected blocking overlay is displayed over the existing page. A successful administrator-password override adds another 30 minutes to that matched rule.</p>
+        <p>Managed URL Time Limiter enforces daily time limits configured by an organization administrator for specified HTTP and HTTPS websites and URL paths in managed Chrome profiles. On a matched active page, a compact movable timer displays the matched site name and remaining time. The timer can be collapsed to a clock icon. When an allowance is exhausted, a password-protected blocking overlay is displayed over the existing page. A successful administrator-password override adds the additional-time amount selected from the options configured by the organization administrator. If no override options are configured, the extension uses the legacy 30-minute default.</p>
 
         <h2>Website access and permissions</h2>
         <p>
@@ -123,7 +123,7 @@
         <p>When a limit is reached, the extension inserts a modal overlay into the existing page. It does not navigate away from, reload, or replace the page. The original document, DOM, and in-memory application state remain loaded behind the overlay. The website's own JavaScript is allowed to continue running behind the overlay, so the site's own timers, animations, scripts, network activity, or automatic navigation may continue to affect the page while it is covered. The extension does not freeze page execution.</p>
 
         <h2>Administrator configuration and password verification</h2>
-        <p>The extension reads configured limits, a random password salt, and a PBKDF2-HMAC-SHA-256 password-verification hash from Chrome's administrator-managed storage. The password form is displayed in a cross-origin extension-origin iframe inside the overlay, not in the host website's DOM. This keeps the password field and its keyboard/input events separate from the website's JavaScript. When a user enters the override password, the extension processes it locally to verify it against the administrator-provided hash. The plaintext password is not saved in extension storage and is not transmitted to the developer. A successful verification grants 30 additional minutes for the matching rule. Repeated incorrect attempts trigger a local one-minute password-entry lockout after five failures.</p>
+        <p>The extension reads configured limits, allowed override-time amounts and their default selection (when configured), a random password salt, and a PBKDF2-HMAC-SHA-256 password-verification hash from Chrome's administrator-managed storage. The password form is displayed in a cross-origin extension-origin iframe inside the overlay, not in the host website's DOM. This keeps the password field and its keyboard/input events separate from the website's JavaScript. When a user enters the override password, the extension processes it locally to verify it against the administrator-provided hash. The plaintext password is not saved in extension storage and is not transmitted to the developer. A successful verification grants the selected administrator-configured number of additional minutes for the matching rule. Older policies that omit the optional override-time settings continue to grant 30 minutes. Repeated incorrect attempts trigger a local one-minute password-entry lockout after five failures.</p>
 
         <h2>Transmission, sharing, and sale</h2>
         <p>The extension contains no analytics, advertising, telemetry, remote code, external API integrations, or extension-initiated network requests. It does not transmit active-tab URLs, navigation events, usage counters, tab/rule identifiers, timer preferences, page contents, or password information to the developer or third parties. Extension operation and policy configuration remain local to the browser/device, except for separate Chrome/Google services used to distribute extension updates and deliver organization-managed policies.</p>
@@ -145,7 +145,7 @@
         <p>The extension's use and transfer of information received from Chrome APIs complies with the Chrome Web Store User Data Policy, including the Limited Use requirements. The extension uses information only to provide its single purpose: administrator-configured website time limits, the compact timer interface, and password-protected temporary overrides.</p>
     </main>
     <footer>
-        <p>Managed URL Time Limiter · Privacy Policy · Version 2.3.5</p>
+        <p>Managed URL Time Limiter · Privacy Policy · Version 2.3.6</p>
     </footer>
 </body>
 </html>
